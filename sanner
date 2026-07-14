@@ -1,0 +1,30 @@
+import socket
+
+print("🚀 System Online: Custom Port Scanner Launching...\n")
+
+target = "127.0.0.1" 
+
+ports_to_scan = [21, 22, 80, 443, 8080]
+
+print(f"🎯 Target Locked: {target}")
+print("🔍 Scanning automation started...\n")
+for port in ports_to_scan:
+    
+    try:
+ 
+        s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+        s.settimeout(1) 
+        result = s.connect_ex((target, port))
+        
+        
+        if result == 0:
+            print(f"✅ BINGO! Port {port} KHULA (Open) hai!")
+        else:
+            print(f"❌ Port {port} BAND (Closed) hai.")
+            
+        s.close() 
+        
+    except:
+        print(f"🛡️ Shield Active: Port {port} par error aagaya!")
+
+print("\n🏁 Scanning Complete! Automation Successful.")
